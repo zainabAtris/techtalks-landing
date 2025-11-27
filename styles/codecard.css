@@ -1,0 +1,174 @@
+.code-card {
+  position: absolute;
+  right: 10%;
+  top: 24%;
+  width: 380px;
+  padding: 22px;
+  border-radius: 18px;
+
+  background: rgba(4, 12, 24, 0.78);
+  backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(0, 255, 255, 0.22);
+  box-shadow: 0 0 32px rgba(0, 255, 255, 0.25);
+
+  color: #e8f7ff;
+  font-family: "Fira Code", monospace;
+
+  /* parallax variables */
+  --tiltX: 0;
+  --tiltY: 0;
+
+  transform:
+    rotate(-5deg)
+    translate3d(calc(var(--tiltX) * 12px), calc(var(--tiltY) * 12px), 0);
+
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease-out;
+  z-index: 5;
+
+  animation: glowPulse 6s ease-in-out infinite alternate;
+}
+
+/* disable tilt on touch devices */
+@media (pointer: coarse) {
+  .code-card {
+    transform: rotate(-5deg);
+  }
+}
+
+.code-card:hover {
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.45);
+}
+
+/* simple opacity entrance */
+.fade-in-right {
+  opacity: 0;
+  animation: fadeInCard 1.2s ease forwards;
+  animation-delay: 1.1s;
+}
+
+@keyframes fadeInCard {
+  to {
+    opacity: 1;
+  }
+}
+
+/* subtle glow breathing */
+@keyframes glowPulse {
+  0%   { box-shadow: 0 0 30px rgba(0,255,255,0.25); }
+  100% { box-shadow: 0 0 48px rgba(0,255,255,0.45); }
+}
+
+/* header dots */
+
+.card-header {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.red    { background: #ff4d4d; }
+.yellow { background: #ffd24d; }
+.green  { background: #3cff72; }
+
+.code-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.22);/* soft dark overlay */
+  backdrop-filter: blur(6px);
+  z-index: 0;
+}
+.code-block, .card-header, .card-course {
+  position: relative;
+  z-index: 2;/* keep text above overlay */
+}
+/* course rows */
+
+.card-course {
+  margin-bottom: 18px;
+}
+
+.course-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #e0faff;
+}
+
+.course-status {
+  color: #7ccfff;
+  font-size: 13px;
+}
+
+/* progress bars */
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.15);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-fill {
+  width: 85%;
+  height: 100%;
+  background: linear-gradient(90deg, cyan, #00aaff);
+  box-shadow: 0 0 10px cyan;
+}
+
+.progress-fill.second {
+  width: 45%;
+  background: linear-gradient(90deg, #aabfff, #335dff);
+}
+
+/*responsivity*/
+/* MOBILE (≤768px) – stacked under title */
+@media (max-width: 768px) {
+  .code-card {
+    position: static;
+    margin: 30px auto 0;
+    width: 92%;
+    max-width: 420px;
+    transform: rotate(-2deg);
+  }
+}
+
+/* TABLETS (769px–1099px) – stacked & centered */
+@media (min-width: 769px) and (max-width: 1099px) {
+  .code-card {
+    position: static;
+    margin: 50px auto 0;
+    width: 90%;
+    max-width: 430px;
+    transform: rotate(-3deg);
+  }
+}
+
+/* LAPTOPS (1100px–1399px) – side, a bit lower to avoid text */
+@media (min-width: 1100px) and (max-width: 1399px) {
+  .code-card {
+    position: absolute;
+    top: 32%;
+    right: 6%;
+    width: 360px;
+  }
+}
+
+/* BIG DESKTOPS (≥1400px) – side, larger */
+@media (min-width: 1400px) {
+  .code-card {
+    top: 26%;
+    right: 10%;
+    width: 420px;
+  }
+}

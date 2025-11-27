@@ -1,0 +1,112 @@
+.mission {
+  position: relative;
+  width: 100%;
+  padding: 160px 0 160px;
+  background: radial-gradient(circle at bottom, #43395f, #010009 60%, #000005 100%);
+  overflow: hidden;
+}
+
+.mission-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mission-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#ffffff40 3px, transparent 1px),
+    radial-gradient(#00eaff33 2px, transparent 1px);
+  background-size: 160px 160px, 100px 100px;
+  background-position: 0 0, 60px 40px;
+  opacity: 0.9;
+  animation: missionDrift 20s linear infinite;
+}
+
+@keyframes missionDrift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-60px); }
+}
+
+.mission-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.18), transparent 70%);
+  filter: blur(140px);
+  opacity: 0.4;
+}
+
+.mission-inner {
+  position: relative;
+  z-index: 5;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 24px;
+}
+
+/* title */
+.mission-title {
+  font-size: clamp(2.2rem, 3vw + 1rem, 3.5rem);
+  font-weight: 900;
+  line-height: 1.22;
+  color: #eaf7ff;
+}
+
+.mission-highlight {
+  background: linear-gradient(90deg, #00eaff, #ff5cd9, #ffe66d, #00eaff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: missionShimmer 9s ease-in-out infinite;
+}
+
+@keyframes missionShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* glowing divider */
+.mission-divider {
+  width: 160px;
+  height: 5px;
+  margin: 22px auto 38px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00eaff, #4fd9ff, #00eaff);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.55);
+}
+
+/* description */
+.mission-desc {
+  font-size: 1.22rem;
+  color: #c9d7ff;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+/* fade animation */
+.fade-up {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeMission 1s ease forwards;
+}
+
+.fade-up-delay {
+  animation-delay: 0.35s;
+}
+
+@keyframes fadeMission {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

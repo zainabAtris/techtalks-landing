@@ -1,0 +1,188 @@
+.highlights {
+  position: relative;
+  width: 100%;
+  padding: 120px 0 150px;
+  background: radial-gradient(circle at top, #000000 10%, #3d34e6 1%, #010008 30%);
+  overflow: hidden;
+}
+
+/* STARFIELD ---------------------- */
+.const-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.layer1, .layer2 {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  animation: starMove 60s linear infinite;
+}
+
+.layer1 {
+  background-image:
+    radial-gradient(#ffffff40 2px, transparent 1px),
+    radial-gradient(#ffffff15 2px, transparent 1px);
+  background-size: 180px 180px, 120px 120px;
+  opacity: 0.99;
+}
+
+.layer2 {
+  background-image:
+    radial-gradient(#00eaff33 3px, transparent 1px),
+    radial-gradient(#9c5bff33 2px, transparent 1px);
+  background-size: 260px 260px, 200px 200px;
+  opacity: 0.9;
+}
+
+@keyframes starMove {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 1000px 1000px, -800px -800px; }
+}
+
+/***/
+.highlights-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+  color: #eaf3ff;
+}
+
+/* TITLE */
+.highlights-title {
+  font-size: clamp(2.1rem, 3vw + 1rem, 3rem);
+  font-weight: 800;
+  margin-bottom: 20px;
+
+  background: linear-gradient(90deg, #00eaff, #ff64ce, #f9ff85, #00eaff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: shimmer 12s ease-in-out infinite;
+}
+
+.highlights-title span {
+  background: linear-gradient(90deg, #00f6ff, #dfc147);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* SUBTITLE */
+.highlights-subtitle {
+  max-width: 650px;
+  margin: 12px auto 45px;
+  font-size: clamp(1rem, 1.2vw + 0.4rem, 1.35rem);
+  color: #ced8ff;
+}
+
+/* GRID TAG SYSTEM */
+.highlights-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* TAG */
+.tag {
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(10px);
+
+  opacity: 0;
+  transform: translateY(15px) scale(0.9);
+  animation: tagEntrance 0.8s ease forwards;
+
+  animation:
+      tagEntrance 0.8s ease forwards,
+      floatY 6s ease-in-out infinite alternate,
+      glowPulse 6s ease-in-out infinite alternate;
+}
+
+/* Stagger effect */
+.tag:nth-child(1) { animation-delay: .20s, .20s, .20s; }
+.tag:nth-child(2) { animation-delay: .32s, .32s, .32s; }
+.tag:nth-child(3) { animation-delay: .44s, .44s, .44s; }
+.tag:nth-child(4) { animation-delay: .56s, .56s, .56s; }
+.tag:nth-child(5) { animation-delay: .68s, .68s, .68s; }
+.tag:nth-child(6) { animation-delay: .80s, .80s, .80s; }
+.tag:nth-child(7) { animation-delay: .92s, .92s, .92s; }
+
+/* HOVER LIFE */
+.tag:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 22px rgba(0,255,255,0.45);
+}
+
+/* COLOR VARIANTS */
+.tag-primary {
+  background: linear-gradient(90deg, #00efff, #007bff);
+  color: #001216;
+}
+
+.tag-accent {
+  background: linear-gradient(90deg, #c084ff, #5b21ff);
+  color: #f5ecff;
+}
+
+.tag-faded {
+  background: rgba(255,255,255,0.05);
+  color: #9fb1ff;
+  border-color: rgba(159,177,255,0.4);
+  opacity: 0.7;
+}
+
+/* ANIMATIONS */
+
+@keyframes tagEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatY {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+@keyframes glowPulse {
+  0%   { box-shadow: 0 0 10px rgba(0,255,255,0.12); }
+  100% { box-shadow: 0 0 20px rgba(0,255,255,0.28); }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .highlight {
+    padding: 100px 0 110px;
+  }
+
+  .tag {
+    font-size: 0.95rem;
+    padding: 10px 20px;
+  }
+}

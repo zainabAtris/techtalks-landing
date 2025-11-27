@@ -1,0 +1,232 @@
+.atom-navbar {
+  width: 100%;
+  height: 300px;
+  background: radial-gradient(circle at top, #12062a, #1a4c8d  55%, #010008 100%);
+  display: flex;
+  position:sticky;
+  top:0;
+  z-index: 9999;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 18px;
+  color: #f7f2ff;
+  
+}
+/* starfield */
+.atom-navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#ffffff80 2px, transparent 1px),
+    radial-gradient(#ffffff40 2px, transparent 1px);
+  background-size: 120px 120px, 80px 80px;
+  background-position: 0 0, 40px 40px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+
+/* logo */
+.atom-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.atom-logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.atom-logo-text {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/**logo inverting  **/
+.logo-img{
+  filter: invert(1); /* turns white → black */
+}
+
+/*** atom system - total div atom - contains orbits ,electrons, center ,and links */
+
+.atom-orbit-system {
+  position: relative;
+  width: 340px;
+  height: 160px;
+}
+
+/* orbits */
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.14);
+}
+
+.orbit-1 {
+  width: 220px;
+  height: 90px;
+  left: 60px;
+  top: 45px;
+  animation: orbitRotate 18s linear infinite;
+}
+
+.orbit-2 {
+  width: 260px;
+  height: 110px;
+  left: 40px;
+  top: 35px;
+  opacity: 0.7;
+  animation: orbitRotateReverse 26s linear infinite;
+}
+
+.orbit-3 {
+  width: 300px;
+  height: 130px;
+  left: 20px;
+  top: 25px;
+  opacity: 0.5;
+  animation: orbitRotate 34s linear infinite;
+}
+
+/* animation of orbits */
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbitRotateReverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+
+
+/*****electrons --------------------------------**/
+.electron {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0ff;
+  box-shadow: 0 0 10px #0ff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: -10px -10px;
+}
+
+.electron-1 {
+  animation: electronMove1 4s linear infinite;
+}
+
+.electron-2 {
+  animation: electronMove2 6s linear infinite;
+}
+
+.electron-3 {
+  animation: electronMove3 8s linear infinite;
+}
+
+
+@keyframes electronMove1 {
+  from { transform: rotate(0deg) translate(110px); }
+  to { transform: rotate(360deg) translate(110px); }
+}
+
+@keyframes electronMove2 {
+  from { transform: rotate(0deg) translate(140px); }
+  to { transform: rotate(360deg) translate(140px); }
+}
+
+@keyframes electronMove3 {
+  from { transform: rotate(0deg) translate(170px); }
+  to { transform: rotate(360deg) translate(170px); }
+}
+
+
+/*-------------------------------------*/
+
+/* center - nucleus */
+.atom-center {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #12d4ff, #04657a);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 30px rgba(0, 255, 255, 0.65),
+    0 0 60px rgba(0, 255, 255, 0.25);
+    
+}
+
+/* menu links on orbit */
+.atom-menu {
+  position: absolute;
+  inset: 0;
+  display: contents;
+}
+
+.atom-link {
+  position: absolute;
+  width: 90px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 255, 255, 0.6);
+  background: radial-gradient(circle at top, #020509, #020308);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease, color 0.28s ease;
+  text-decoration: none;
+  color: #e9f7ff;
+}
+
+/* positions around "atom" */
+.atom-home {
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+}
+
+.atom-courses {
+  left: 12px;
+  top: 56px;
+}
+
+.atom-about {
+  right: 12px;
+  top: 56px;
+}
+
+.atom-champions {
+  left: 36px;
+  bottom: 4px;
+}
+
+.atom-devbounty {
+  right: 36px;
+  bottom: 4px;
+}
+
+/* hover */
+.atom-link:hover {
+  transform: translateY(-4px) scale(1.05);
+  background: radial-gradient(circle at top, #0ef, #045268);
+  color: #001015;
+  box-shadow: 0 0 26px rgba(0, 255, 255, 0.7);
+}
+

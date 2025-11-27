@@ -1,0 +1,206 @@
+.workshops {
+  position: relative;
+  width: 100%;
+  padding: 140px 0 160px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #175988, #03000a 60%, #000308 100%);
+}
+
+/* background */
+.workshops-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ws-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#ffffff44 1px, transparent 1px),
+    radial-gradient(#00eaff33 1px, transparent 1px);
+  background-size: 140px 140px, 90px 90px;
+  background-position: 0 0, 60px 40px;
+  opacity: 0.25;
+  animation: wsDrift 18s linear infinite;
+}
+
+@keyframes wsDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-60px); }
+}
+
+.ws-gradient {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 550px;
+  height: 550px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.18), transparent 70%);
+  filter: blur(140px);
+  opacity: 0.45;
+}
+
+/* inner content */
+.workshops-inner {
+  position: relative;
+  z-index: 5;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 22px;
+  text-align: center;
+}
+
+/* title */
+.ws-title {
+  font-size: clamp(2.2rem, 3vw + 1rem, 3.4rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+
+  background: linear-gradient(90deg, #00eaff, #ff7ad9, #faff6b, #00eaff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: wsShimmer 10s ease-in-out infinite;
+}
+
+.ws-title span {
+  background: linear-gradient(90deg, #34f3ff, #ffe57d);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes wsShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* subtitle */
+.ws-subtitle {
+  font-size: 1.5rem;
+  color: #c7d8ff;
+  max-width: 620px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+/* badges */
+.ws-badges {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 50px;
+}
+
+.ws-badge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: #d6eaff;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+/* card container */
+.ws-card-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* individual cards */
+.ws-card {
+  width: 320px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: rgba(12, 20, 40, 0.7);
+  backdrop-filter: blur(14px);
+  text-align: left;
+  color: #dceaff;
+  box-shadow:
+    0 0 35px rgba(0, 255, 255, 0.25),
+    0 0 80px rgba(0, 0, 0, 0.8);
+}
+
+.ws-card h3 {
+  font-size: 1.32rem;
+  margin: 14px 0 10px;
+}
+
+.ws-card p {
+  line-height: 1.65;
+  font-size: 0.96rem;
+  color: #b6c9ff;
+}
+
+/* labels */
+.ws-label {
+  display: inline-flex;
+  font-size: 0.72rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #05121b;
+}
+
+.ws-label-green {
+  background: linear-gradient(90deg, #3cfec1, #0adbb7);
+}
+
+.ws-label-purple {
+  background: linear-gradient(90deg, #c084ff, #6a5bff);
+}
+
+/* animations */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeWorkshops 1s ease forwards;
+}
+
+.fade-up-delay { animation-delay: 0.25s; }
+.fade-up-delay2 { animation-delay: 0.45s; }
+
+@keyframes fadeWorkshops {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideLeft 1s ease forwards;
+}
+
+.fade-slide-right {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: slideRight 1s ease forwards;
+}
+
+@keyframes slideLeft {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .ws-card-container {
+    gap: 28px;
+  }
+  .ws-card {
+    width: 92%;
+  }
+}

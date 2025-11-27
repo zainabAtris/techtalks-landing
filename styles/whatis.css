@@ -1,0 +1,201 @@
+.whatis {
+  position: relative;
+  width: 100%;
+  padding: 140px 0 160px;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #020613, #02010c 55%, #17507e 100%);
+}
+.layer1, .layer2 {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  animation: starMove 60s linear infinite;
+}
+
+.layer1 {
+  background-image:
+    radial-gradient(#ffffff40 2px, transparent 1px),
+    radial-gradient(#ffffff15 2px, transparent 1px);
+  background-size: 180px 180px, 120px 120px;
+  opacity: 0.99;
+}
+
+.layer2 {
+  background-image:
+    radial-gradient(#00eaff33 3px, transparent 1px),
+    radial-gradient(#9c5bff33 2px, transparent 1px);
+  background-size: 260px 260px, 200px 200px;
+  opacity: 0.9;
+}
+
+@keyframes starMove {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 1000px 1000px, -800px -800px; }
+}
+
+/***************/
+.whatis-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+      linear-gradient(rgba(0, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 140px 140px;
+  animation: gridMove 18s linear infinite;
+  opacity: 0.12;
+}
+
+@keyframes gridMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-140px); }
+}
+
+/* star particles */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#00eaff44 1px, transparent 1px),
+    radial-gradient(#ffffff22 1px, transparent 1px);
+  background-size: 120px 120px, 90px 90px;
+  background-position: 0 0, 60px 40px;
+  animation: starsDrift 20s linear infinite;
+  opacity: 0.25;
+}
+
+@keyframes starsDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50px); }
+}
+
+/* meteors */
+.meteors {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.meteor {
+  position: absolute;
+  top: -200px;
+  width: 2px;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0));
+  border-radius: 50px;
+  filter: blur(1px);
+  opacity: 0.8;
+  transform: rotate(35deg);
+  animation: meteorFall 2.5s linear infinite;
+}
+
+/* RANDOM METEOR POSITIONS */
+.meteor:nth-child(1) { left: 10%; animation-delay: 0s; }
+.meteor:nth-child(2) { left: 25%; animation-delay: 0.7s; }
+.meteor:nth-child(3) { left: 40%; animation-delay: 1.2s; }
+.meteor:nth-child(4) { left: 55%; animation-delay: 0.4s; }
+.meteor:nth-child(5) { left: 70%; animation-delay: 1.6s; }
+.meteor:nth-child(6) { left: 85%; animation-delay: 0.9s; }
+
+/* ANIMATION */
+@keyframes meteorFall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(35deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(130vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+
+.whatis-inner {
+  position: relative;
+  z-index: 5;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+
+.whatis-title {
+  font-size: clamp(2.2rem, 3.5vw + 1rem, 3.4rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+
+  background: linear-gradient(90deg, #00eaff, #ff5cd9, #faff6b, #00eaff);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: titleSweep 9s ease-in-out infinite;
+}
+
+@keyframes titleSweep {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.holo-text {
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+}
+
+
+.holo-underline {
+  width: 180px;
+  height: 6px;
+  margin: 14px auto 40px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00eaff, #4fd9ff, #00eaff);
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.55);
+}
+
+/* --- GLASS PARAGRAPH CARD --- */
+.glass-card {
+  margin-top: 20px;
+  background: rgba(10, 20, 40, 0.42);
+  padding: 28px 32px;
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  color: #e8f4ff;
+  line-height: 1.75;
+  font-size: 1.12rem;
+}
+
+.neon-border {
+  border: 1px solid rgba(0, 255, 255, 0.28);
+  box-shadow:
+    0 0 28px rgba(0, 255, 255, 0.35),
+    0 0 90px rgba(0, 0, 0, 0.85);
+}
+
+/* fade up */
+.fade-up {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeUpSmooth 1s ease forwards;
+}
+
+.fade-up-delay {
+  animation-delay: 0.35s;
+}
+
+@keyframes fadeUpSmooth {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

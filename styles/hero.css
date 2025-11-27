@@ -1,0 +1,208 @@
+/*overall section*/
+.hero {
+  width: 100%;
+  min-height: 620px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #191151, #02040c 55%, #020811 100%);
+  overflow: hidden;
+  transition: all 0.45s ease;
+  will-change: transform, opacity;
+}
+
+/* starfield */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#ffffff80 2px, transparent 1px),
+    radial-gradient(#ffffff40 2px, transparent 1px);
+  background-size: 120px 120px, 80px 80px;
+  background-position: 0 0, 40px 40px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* BACKGROUND */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+
+
+/* FLOATING SPHERES */
+.floating-sphere {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0ff, #00627d);
+  filter: blur(12px);
+  opacity: 0.6;
+  transition: transform 0.45s ease;
+}
+
+.sphere1 { top: 18%; left: 12%; width: 120px; height: 120px; animation: floatSphere1 1s ease-in-out infinite alternate; }
+.sphere2 { top: 66%; right: 15%; width: 80px; height: 80px; animation: floatSphere2 3s ease-in-out infinite alternate; }
+.sphere3 { top: 60%; right: 40%; width: 110px; height: 110px; opacity: 0.6; animation: floatSphere3 4s ease-in-out infinite alternate; }
+
+@keyframes floatSphere1 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-20px,-25px,0) scale(1.08); } }
+@keyframes floatSphere2 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(18px,-18px,0) scale(1.05); } }
+@keyframes floatSphere3 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-10px,-22px,0) scale(1.07); } }
+
+/**------------------**/
+
+/* CONTENT FADE IN */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1.2s ease forwards;
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* HERO CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 760px;
+  text-align: center;
+  padding-inline: 16px;
+}
+
+.hero-title {
+  font-weight: 700;
+  line-height: 1.15;
+  font-size: clamp(2.7rem, 4vw + 1.2rem, 5rem);
+  margin-bottom: 12px;
+  text-align: center;
+
+  /* Gradient + Animation */
+  background: linear-gradient(270deg, #465eda, #e1c6e7, #e194dc, #64d9ff);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: titleGradientShift 1s ease infinite;
+
+  /* Subtle pulse effect */
+  animation: titleGradientShift 8s ease infinite, titlePulse 1s ease-in-out infinite;
+}
+
+@keyframes titleGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+.hero-subtitle {
+  font-size: clamp(1.05rem, 1.3vw + 0.5rem, 1.8rem);
+  color: #cdefff;
+  margin-top: 20px;
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  /* shimmering gradient */
+  background: linear-gradient(90deg, #00eaff, #465eda, #c4cd47, #64d9ff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: subtitleShimmer 6s linear infinite;
+}
+
+/* Floating gentle vertical motion */
+@keyframes subtitleShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.hero-subtitle {
+  animation: subtitleShimmer 6s linear infinite, subtitleFloat 3s ease-in-out infinite;
+}
+
+@keyframes subtitleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* BUTTONS */
+.hero-buttons {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 1.4s;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #00eaff, #0094cc);
+  color: #001219;
+  box-shadow: 0 0 20px rgba(0,255,255,0.45);
+}
+
+.btn-primary:hover { transform: translateY(-4px); box-shadow: 0 0 35px rgba(0,255,255,0.7); }
+
+.btn-secondary {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid #00eaff80;
+  color: #c9d7ff;
+  backdrop-filter: blur(6px);
+}
+
+.btn-secondary:hover { transform: translateY(-4px); background: rgba(255,255,255,0.15); }
+
+
+/*responsivity */
+/* MOBILE ≤768px */
+@media (max-width: 768px) {
+  .hero { flex-direction: column; text-align: center; padding-top: 120px; padding-bottom: 100px; }
+  .hero-title { font-size: 2.4rem; }
+  .hero-subtitle { font-size: 1rem; }
+  .hero-buttons { flex-direction: column; }
+}
+
+/* TABLETS 769px–1099px */
+@media (min-width: 769px) and (max-width: 1099px) {
+  .hero { flex-direction: column; text-align: center; padding-top: 120px; padding-bottom: 160px; }
+  .hero-content { max-width: 90%; margin: 0 auto; }
+  .hero-title { font-size: clamp(2.2rem, 4vw + 1rem, 3.4rem); }
+}
+
+/* LAPTOPS 1100px–1399px */
+@media (min-width: 1100px) and (max-width: 1399px) {
+  .hero { flex-direction: row; justify-content: space-between; text-align: left; padding-top: 80px; padding-bottom: 80px; }
+  .hero-content { max-width: 55%; margin-left: 8%; }
+  .hero-title { font-size: clamp(3rem, 3.5vw + 1rem, 4rem); }
+}
+
+/* BIG DESKTOPS ≥1400px */
+@media (min-width: 1400px) {
+  .hero { flex-direction: row; justify-content: space-between; text-align: left; }
+  .hero-content { max-width: 50%; margin-left: 10%; }
+  .hero-title { font-size: 5rem; }
+}
